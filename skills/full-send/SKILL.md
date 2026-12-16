@@ -105,6 +105,15 @@ full-send`. If the repo has no such label yet, create it first with
 `gh label create full-send --description "Pull request merged unattended by an
 agent under the full-send skill" --color 0e8a16`.
 
+If the full-send command was in the very first message of this thread (or in
+the brief that started you), nobody steered the work before you took it, so
+also add the label `full-send-fully-unattended`. If the command came later,
+after the user had already discussed or steered the work in the thread, do
+not add it. Create it if missing with `gh label create
+full-send-fully-unattended --description "PR from a thread that began with
+full send in its first message: nobody steered it" --color 0b6623`. A label
+description may be at most 100 characters.
+
 Also apply the other labels that fit. List every label the repo has with
 `gh label list --limit 200`, read their descriptions, compare them with what
 the PR changes (and with the labels on the issue it closes), and add each one
