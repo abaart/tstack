@@ -54,7 +54,8 @@ one appears.
 5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
 6. **Label and merge** when the merge gate passes: apply the `full-send` label
-   to the PR first (see "Merge gate"), then merge.
+   and every other label that fits to the PR first (see "Merge gate"), then
+   merge.
 7. **Report** in your final message: the PR link, the merge commit, your proof,
    and each decision you made for the user.
 
@@ -103,6 +104,14 @@ owner can later see which PRs were merged unattended. Check with
 full-send`. If the repo has no such label yet, create it first with
 `gh label create full-send --description "Pull request merged unattended by an
 agent under the full-send skill" --color 0e8a16`.
+
+Also apply the other labels that fit. List every label the repo has with
+`gh label list --limit 200`, read their descriptions, compare them with what
+the PR changes (and with the labels on the issue it closes), and add each one
+that applies with `gh pr edit <PR> --add-label "<label>"`. Skip labels that
+only describe issue state or planning (for example parked or needs decision)
+unless the PR itself is that. If a project file says how to label pull
+requests, follow it.
 
 Merge with the method the repo uses. Check the allowed methods and recent merged
 PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the
