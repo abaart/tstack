@@ -19,8 +19,10 @@ something that exists, logic in the wrong place) is not left behind:
 2. Once this PR is merged, search the repository's open issues and pull
    requests for the same code and the same problem. Leave what an open pull
    request already fixes, and say so in one line in the report. Fold what an
-   open issue describes into the cleanup PR and close that issue from it
-   (`Closes #<n>`).
+   open issue describes into the cleanup PR. When the cleanup covers the whole
+   issue, close it from the PR (`Closes #<n>`). When the issue lists several
+   items and the cleanup covers only some, tick those off in the issue and
+   link the cleanup PR there, so the issue keeps only what is left.
 3. Fix what remains in one cleanup PR that goes through the same steps and is
    merged the same way as this one. Its description says where it was found
    ("Found while working on #<n>"), what was wrong and why it matters, and
