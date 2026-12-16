@@ -53,7 +53,8 @@ one appears.
    change (`Tests kept: none` is fine when no permanent test cleared the bar).
 5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
-6. **Merge** when the merge gate passes.
+6. **Label and merge** when the merge gate passes: apply the `full-send` label
+   to the PR first (see "Merge gate"), then merge.
 7. **Report** in your final message: the PR link, the merge commit, your proof,
    and each decision you made for the user.
 
@@ -95,6 +96,13 @@ Full confidence means all of these are true on the latest commit:
 - No human review still requests changes.
 - The branch is up to date with the default branch, and GitHub reports it as
   mergeable.
+
+Before you merge, make sure the PR carries the `full-send` label, so the
+owner can later see which PRs were merged unattended. Check with
+`gh pr view <PR> --json labels`; add it with `gh pr edit <PR> --add-label
+full-send`. If the repo has no such label yet, create it first with
+`gh label create full-send --description "Pull request merged unattended by an
+agent under the full-send skill" --color 0e8a16`.
 
 Merge with the method the repo uses. Check the allowed methods and recent merged
 PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the
