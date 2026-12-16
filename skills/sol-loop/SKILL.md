@@ -9,8 +9,27 @@ This is a workflow for making your code changes more correct before (or
 sometimes after) filing a pull request. tl;dr - use OpenAI's GPT Sol to review
 your code in a loop.
 
-Make the most minimal possible changes to appease the Sol reviewers. Be careful
-of scope creep and don't be scared to push back.
+Keep the PR to its goal, and push back when a reviewer asks for more. Cleaning
+up code this PR changes belongs in this PR; that is not scope creep. Ugly code
+the review points to elsewhere (a duplicate, a hand-written version of
+something that exists, logic in the wrong place) is not left behind:
+
+1. Note it while the loop runs: what is wrong, where, and what the cleanup PR
+   would change.
+2. Once this PR is merged, search the repository's open issues and pull
+   requests for the same code and the same problem. Leave what an open pull
+   request already fixes, and say so in one line in the report. Fold what an
+   open issue describes into the cleanup PR and close that issue from it
+   (`Closes #<n>`).
+3. Fix what remains in one cleanup PR that goes through the same steps and is
+   merged the same way as this one. Its description says where it was found
+   ("Found while working on #<n>"), what was wrong and why it matters, and
+   what changed.
+
+When a cleanup needs the user's decision (a schema migration, behavior users
+see, a choice between designs) or is too large to do safely at once, ask the
+user instead. Other suggestions outside the goal (extra guards, tests for rare
+cases, compatibility) get one line in the report.
 
 ## Budget
 
@@ -92,7 +111,8 @@ is a nit, whatever label it came with.
   clears the repo's testing bar; delete throwaway repro tests after
   verifying. Never add tests to satisfy a nit or optional suggestion.
 - Disagree: say why, with evidence (file:line, test, output).
-- Out of scope or nit: decline in one line. List as follow-up.
+- Outside the PR's goal: ugly code goes to the cleanup PR (see the top);
+  anything else is declined in one line in the report.
 
 Update the ledger. Re-run checks and `git diff --shortstat <base>`. If
 review grew the diff, cut first. Do not agree just to end the loop.

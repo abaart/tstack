@@ -30,7 +30,10 @@ cannot prevent automatic merging, report the blocker before proceeding.
 
 If the PR is open and the user pushes back in any way (disagrees with the
 approach, asks for changes, flags an issue, or questions the diff), mark the
-PR as WIP immediately before you investigate, edit code, or reply:
+PR as WIP immediately before you investigate, edit code, or reply. Draft and
+`WIP:` keep someone else from merging it meanwhile, so skip step 1 when nobody
+but the user has write access to the repository
+(`gh api repos/<owner>/<repo>/collaborators`); the other steps always apply:
 
 1. Convert the PR to a draft (`gh pr ready --undo` or your PR tool's draft
    action) if it is not already a draft, and add a `WIP:` prefix to the title
