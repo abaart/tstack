@@ -60,7 +60,10 @@ Find the base after `git fetch origin`:
 The change is base to working tree in those paths, with untracked files.
 Use one diff command all rounds. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
-missing or pre-failing checks in the brief.
+missing or pre-failing checks in the brief. If the repository has a structure review (a
+`structure-review` skill, or its AGENTS.md asks for one) and it has not run on
+this change yet, run it first, and put its findings and what you did with them
+in the brief's "Checks:" line.
 
 ## 2. Start Sol
 
