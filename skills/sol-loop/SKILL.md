@@ -68,7 +68,7 @@ Review only. Do not edit, commit, push, comment on PRs, or start subagents.
 Repo: <abs path> Base: <sha> Intent: <intent> Out of scope: <scope> Checks: <results>
 See: git diff <base> [-- <paths>]; git status --short (read untracked).
 Read surrounding code. Find bugs, broken callers, mismatch with intent.
-Skip style unless it hides a bug. Hold to the smallest change. Flag code,
+Skip style unless it hides a bug. Flag code,
 guards, or low-value/redundant tests the intent does not need (name the fix:
 delete, trim, or fold). Do not ask for permanent tests on rare cases, UI
 polish, or nits; ask for a test only when you name the realistic future
